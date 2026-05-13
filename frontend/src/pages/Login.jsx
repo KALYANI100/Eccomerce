@@ -16,6 +16,7 @@ const Login = () => {
     try {
       const res = await axios.post(`${API_BASE_URL}/api/auth/login`, form);
       localStorage.setItem('token', res.data.token);
+      window.dispatchEvent(new Event('authChanged'));
       navigate('/');
     } catch (err) {
       alert('Login failed');

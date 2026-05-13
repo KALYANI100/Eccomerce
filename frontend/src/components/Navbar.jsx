@@ -6,16 +6,19 @@ const Navbar = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      // Decode token to get user info, but for simplicity, just set user
-      setUser({ name: 'User' });
-    }
+    const updateUser = () => {
+      const token = localStorage.getItem('token');
+      setUser(token ? { name: 'User' } : null);
+    };
+
+    updateUser();
+    window.addEventListener('authChanged', updateUser);
+    return () => window.removeEventListener('authChanged', updateUser);
   }, []);
 
   const logout = () => {
     localStorage.removeItem('token');
-    setUser(null);
+    window.dispatchEvent(new Event('authChanged'));
     navigate('/');
   };
 
