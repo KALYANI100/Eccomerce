@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -9,7 +10,7 @@ const Products = () => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const res = await axios.get('http://localhost:5000/api/products');
+      const res = await axios.get(`${API_BASE_URL}/api/products`);
       setProducts(res.data);
     };
 
@@ -17,7 +18,7 @@ const Products = () => {
       const token = localStorage.getItem('token');
       if (!token) return;
       try {
-        const res = await axios.get('http://localhost:5000/api/cart', {
+        const res = await axios.get(`${API_BASE_URL}/api/cart`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setCartProductIds(res.data.items.map(item => item.product._id));
@@ -44,7 +45,7 @@ const Products = () => {
     }
 
     try {
-      await axios.post('http://localhost:5000/api/cart', { productId, quantity: 1 }, {
+      await axios.post(`${API_BASE_URL}/api/cart`, { productId, quantity: 1 }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setCartProductIds(prev => [...new Set([...prev, productId])]);

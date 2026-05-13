@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -8,7 +9,7 @@ const ProductDetail = () => {
 
   useEffect(() => {
     const fetchProduct = async () => {
-      const res = await axios.get(`http://localhost:5000/api/products/${id}`);
+      const res = await axios.get(`${API_BASE_URL}/api/products/${id}`);
       setProduct(res.data);
     };
     fetchProduct();
@@ -17,7 +18,7 @@ const ProductDetail = () => {
   const addToCart = async () => {
     const token = localStorage.getItem('token');
     if (!token) return alert('Please login first');
-    await axios.post('http://localhost:5000/api/cart', { productId: id, quantity: 1 }, {
+    await axios.post(`${API_BASE_URL}/api/cart`, { productId: id, quantity: 1 }, {
       headers: { Authorization: `Bearer ${token}` }
     });
     alert('Added to cart');

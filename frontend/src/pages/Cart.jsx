@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../config';
 
 const Cart = () => {
   const [cart, setCart] = useState({ items: [] });
@@ -10,7 +11,7 @@ const Cart = () => {
     const fetchCart = async () => {
       const token = localStorage.getItem('token');
       if (!token) return;
-      const res = await axios.get('http://localhost:5000/api/cart', {
+      const res = await axios.get(`${API_BASE_URL}/api/cart`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setCart(res.data);
@@ -26,7 +27,7 @@ const Cart = () => {
 
   const updateQuantity = async (productId, quantity) => {
     const token = localStorage.getItem('token');
-    const res = await axios.put(`http://localhost:5000/api/cart/${productId}`, { quantity }, {
+    const res = await axios.put(`${API_BASE_URL}/api/cart/${productId}`, { quantity }, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setCart(res.data);
@@ -34,7 +35,7 @@ const Cart = () => {
 
   const removeItem = async (productId) => {
     const token = localStorage.getItem('token');
-    const res = await axios.delete(`http://localhost:5000/api/cart/${productId}`, {
+    const res = await axios.delete(`${API_BASE_URL}/api/cart/${productId}`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setCart(res.data);
@@ -43,7 +44,7 @@ const Cart = () => {
   const placeOrder = async () => {
     const token = localStorage.getItem('token');
     try {
-      await axios.post('http://localhost:5000/api/orders', { shippingAddress: 'Default Address' }, {
+      await axios.post(`${API_BASE_URL}/api/orders`, { shippingAddress: 'Default Address' }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setToast({ message: 'Order placed successfully', type: 'success' });
